@@ -32,7 +32,7 @@ function CompareChart({ title, data, unit }) {
     <div className="rounded-xl bg-slate-800 p-5">
       <h2 className="mb-4 text-lg font-semibold">{title}</h2>
       <ResponsiveContainer width="100%" height={220}>
-        <BarChart data={data}>
+        <BarChart data={data} margin={{ top: 20 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
           <XAxis dataKey="name" stroke="#94a3b8" />
           <YAxis stroke="#94a3b8" />
