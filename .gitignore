@@ -2,9 +2,12 @@ venv/
 .venv/
 __pycache__/
 *.pyc
-.pytest_cache/
+*.pyo
+*.pytest_cache/
 .env
 .env.*
 !.env.example
 *.db
 .vscode/
+data/*.json
+*.tmp
