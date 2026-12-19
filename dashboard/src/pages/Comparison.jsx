@@ -83,7 +83,7 @@ export default function Comparison() {
   return (
     <div>
       <p className="text-sm text-amber-300">
-        Demo data from stand-in agents. Replace with real agent runs before presenting.
+        TITAN X agent uses the team's SENTINEL budget guard and PHOENIX idempotency manager. The baseline is a stand-in agent.
       </p>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
