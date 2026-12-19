@@ -1,4 +1,8 @@
-fastapi
-uvicorn
-requests
-pytest
+langgraph>=0.2.50
+langchain-core>=0.3
+langchain-openai>=0.2
+langfuse>=2.50
+python-dotenv>=1.0
+pydantic>=2.5
+pytest>=8.0
+langchain-google-genai>=3.0
