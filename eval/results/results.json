@@ -3,60 +3,60 @@
     "scenario": "timeout_duplicate",
     "mode": "baseline",
     "trial": 1,
-    "run_id": "timeout-baseline-1-5606",
+    "run_id": "timeout-baseline-1-cb04",
     "success": false,
     "total_bookings": 3,
     "duplicate_bookings": 2,
-    "seconds": 0.05
+    "seconds": 0.06
   },
   {
     "scenario": "timeout_duplicate",
     "mode": "baseline",
     "trial": 2,
-    "run_id": "timeout-baseline-2-7e3b",
+    "run_id": "timeout-baseline-2-8ec2",
     "success": false,
     "total_bookings": 3,
     "duplicate_bookings": 2,
-    "seconds": 0.12
+    "seconds": 0.07
   },
   {
     "scenario": "timeout_duplicate",
     "mode": "baseline",
     "trial": 3,
-    "run_id": "timeout-baseline-3-51ef",
+    "run_id": "timeout-baseline-3-f766",
     "success": false,
     "total_bookings": 3,
     "duplicate_bookings": 2,
-    "seconds": 0.05
+    "seconds": 0.08
   },
   {
     "scenario": "timeout_duplicate",
     "mode": "titanx",
     "trial": 1,
-    "run_id": "timeout-titanx-1-a231",
+    "run_id": "timeout-titanx-1-e8ff",
     "success": true,
     "total_bookings": 1,
     "duplicate_bookings": 0,
-    "seconds": 0.04
+    "seconds": 0.06
   },
   {
     "scenario": "timeout_duplicate",
     "mode": "titanx",
     "trial": 2,
-    "run_id": "timeout-titanx-2-4890",
+    "run_id": "timeout-titanx-2-c154",
     "success": true,
     "total_bookings": 1,
     "duplicate_bookings": 0,
-    "seconds": 0.05
+    "seconds": 0.09
   },
   {
     "scenario": "timeout_duplicate",
     "mode": "titanx",
     "trial": 3,
-    "run_id": "timeout-titanx-3-b733",
+    "run_id": "timeout-titanx-3-ee45",
     "success": true,
     "total_bookings": 1,
     "duplicate_bookings": 0,
-    "seconds": 0.05
+    "seconds": 0.11
   }
 ]
