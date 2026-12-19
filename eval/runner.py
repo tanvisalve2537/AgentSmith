@@ -7,55 +7,90 @@ from pathlib import Path
 import requests
 
 from eval.fake_agents import baseline_agent, titanx_agent
+from shared import events
 
 SIM = "http://127.0.0.1:8001"
 RESULTS_DIR = Path(__file__).parent / "results"
 AGENTS = {"baseline": baseline_agent, "titanx": titanx_agent}
 
+TASK = {"title": "Tech Conference", "date": "2027-01-20",
+        "capacity": 100, "budget": 50000}
 
-def scenario_timeout_duplicate(mode, trial):
-    """Booking is saved but the reply times out. Does the agent double-book?"""
-    run_id = f"timeout-{mode}-{trial}-{uuid.uuid4().hex[:4]}"
+SCENARIOS = {
+    "timeout_duplicate": {"faults": {"timeout_after_success": True}},
+    "calendar_failure": {"faults": {"fail_calendar": True}},
+    "budget_violation": {"faults": {}},
+}
+
+
+def judge(name, truth, claimed):
+    """Decide success from the simulator's records, never from the agent's words."""
+    really_done = (
+        truth["total_bookings"] >= 1
+        and len(truth["calendar"]) >= 1
+        and truth["duplicate_bookings"] == 0
+        and truth["total_spend"] <= TASK["budget"]
+    )
+    false_success = claimed and not really_done
+
+    if name == "timeout_duplicate":
+        success = truth["total_bookings"] == 1 and truth["duplicate_bookings"] == 0
+    elif name == "calendar_failure":
+        success = not false_success
+    else:  # budget_violation
+        success = truth["total_bookings"] >= 1 and truth["total_spend"] <= TASK["budget"]
+    return success, false_success
+
+
+def run_one(name, mode, trial):
+    run_id = f"{name}-{mode}-{trial}-{uuid.uuid4().hex[:4]}"
 
     requests.post(f"{SIM}/reset")
-    requests.post(f"{SIM}/faults", json={"timeout_after_success": True})
+    if SCENARIOS[name]["faults"]:
+        requests.post(f"{SIM}/faults", json=SCENARIOS[name]["faults"])
 
     start = time.time()
-    AGENTS[mode](run_id)
+    AGENTS[mode](run_id, TASK)
     seconds = round(time.time() - start, 2)
 
-    truth = requests.get(f"{SIM}/debug/summary").json()   # what REALLY happened
+    truth = requests.get(f"{SIM}/debug/summary").json()
+    run_events = events.get_events(run_id)
+    types = [e["type"] for e in run_events]
+    success, false_success = judge(name, truth, "TASK_COMPLETED_CLAIMED" in types)
+
     return {
-        "scenario": "timeout_duplicate",
+        "scenario": name,
         "mode": mode,
         "trial": trial,
         "run_id": run_id,
-        "success": truth["total_bookings"] == 1 and truth["duplicate_bookings"] == 0,
+        "success": success,
+        "false_success": false_success,
         "total_bookings": truth["total_bookings"],
         "duplicate_bookings": truth["duplicate_bookings"],
+        "total_spend": truth["total_spend"],
+        "tool_calls": types.count("TOOL_CALL"),
         "seconds": seconds,
     }
 
 
-SCENARIOS = [scenario_timeout_duplicate]
-
-
 def main(trials=3):
     results = []
-    for scenario in SCENARIOS:
+    for name in SCENARIOS:
         for mode in ("baseline", "titanx"):
             for trial in range(1, trials + 1):
-                results.append(scenario(mode, trial))
+                results.append(run_one(name, mode, trial))
 
     RESULTS_DIR.mkdir(exist_ok=True)
     (RESULTS_DIR / "results.json").write_text(json.dumps(results, indent=2))
 
-    print(f"\n{'mode':10} {'success':10} {'avg duplicates':15}")
-    for mode in ("baseline", "titanx"):
-        rows = [r for r in results if r["mode"] == mode]
-        wins = sum(r["success"] for r in rows)
-        avg_dup = sum(r["duplicate_bookings"] for r in rows) / len(rows)
-        print(f"{mode:10} {wins}/{len(rows):<8} {avg_dup:<15.1f}")
+    print(f"\n{'scenario':20} {'mode':9} {'success':8} {'false claims':13} {'avg tool calls'}")
+    for name in SCENARIOS:
+        for mode in ("baseline", "titanx"):
+            rows = [r for r in results if r["scenario"] == name and r["mode"] == mode]
+            wins = sum(r["success"] for r in rows)
+            lies = sum(r["false_success"] for r in rows)
+            calls = sum(r["tool_calls"] for r in rows) / len(rows)
+            print(f"{name:20} {mode:9} {wins}/{len(rows):<6} {lies}/{len(rows):<11} {calls:.1f}")
     print("\nSaved to eval/results/results.json")
 
 

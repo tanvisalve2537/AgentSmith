@@ -146,6 +146,7 @@ def reset():
 
 @app.get("/debug/summary")
 def summary():
+    price = {h["id"]: h["price"] for h in HALLS}
     keys = [(b["hall_id"], b["date"]) for b in state["bookings"]]
     return {
         "bookings": state["bookings"],
@@ -153,4 +154,5 @@ def summary():
         "emails": state["emails"],
         "total_bookings": len(keys),
         "duplicate_bookings": len(keys) - len(set(keys)),
+        "total_spend": sum(price.get(b["hall_id"], 0) for b in state["bookings"]),
     }
