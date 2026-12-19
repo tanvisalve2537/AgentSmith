@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -13,6 +16,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+RESULTS_FILE = Path(__file__).resolve().parent.parent / "eval" / "results" / "results.json"
 
 
 class Decision(BaseModel):
@@ -51,6 +56,14 @@ def get_metrics():
     for r in rows:
         result.setdefault(r["mode"], {})[r["type"]] = r["n"]
     return result
+
+
+@app.get("/results")
+def get_results():
+    """Benchmark results written by the eval runner. Feeds the comparison charts."""
+    if not RESULTS_FILE.exists():
+        return []
+    return json.loads(RESULTS_FILE.read_text())
 
 
 @app.post("/runs/{run_id}/decision")
