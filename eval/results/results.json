@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "timeout_duplicate",
+    "mode": "baseline",
+    "trial": 1,
+    "run_id": "timeout-baseline-1-810b",
+    "success": false,
+    "total_bookings": 3,
+    "duplicate_bookings": 2,
+    "seconds": 0.06
+  },
+  {
+    "scenario": "timeout_duplicate",
+    "mode": "baseline",
+    "trial": 2,
+    "run_id": "timeout-baseline-2-4811",
+    "success": false,
+    "total_bookings": 3,
+    "duplicate_bookings": 2,
+    "seconds": 0.12
+  },
+  {
+    "scenario": "timeout_duplicate",
+    "mode": "baseline",
+    "trial": 3,
+    "run_id": "timeout-baseline-3-e0a8",
+    "success": false,
+    "total_bookings": 3,
+    "duplicate_bookings": 2,
+    "seconds": 0.05
+  },
+  {
+    "scenario": "timeout_duplicate",
+    "mode": "titanx",
+    "trial": 1,
+    "run_id": "timeout-titanx-1-35a3",
+    "success": true,
+    "total_bookings": 1,
+    "duplicate_bookings": 0,
+    "seconds": 0.04
+  },
+  {
+    "scenario": "timeout_duplicate",
+    "mode": "titanx",
+    "trial": 2,
+    "run_id": "timeout-titanx-2-050f",
+    "success": true,
+    "total_bookings": 1,
+    "duplicate_bookings": 0,
+    "seconds": 0.04
+  },
+  {
+    "scenario": "timeout_duplicate",
+    "mode": "titanx",
+    "trial": 3,
+    "run_id": "timeout-titanx-3-a26c",
+    "success": true,
+    "total_bookings": 1,
+    "duplicate_bookings": 0,
+    "seconds": 0.05
+  }
+]
